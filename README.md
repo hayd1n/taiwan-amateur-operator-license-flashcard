@@ -1,4 +1,4 @@
-# 業餘無線電練習
+# 臺灣業餘無線電閃卡
 
 臺灣業餘無線電人員資格測試的練習 App（PWA），支援一、二、三等題庫，首次載入後可完全離線使用。
 
@@ -49,7 +49,7 @@ pnpm dev
 python scripts/import-bank/import_bank.py 一等.pdf 二等.pdf 三等.pdf
 ```
 
-題數、選項或圖片有任何不符時，程式會中止且不寫出檔案。題數改變時，也要更新 `src/lib/data/banks.ts` 的 `BANK_SIZES`，並同步設定頁的版本文字。
+題數、選項或圖片有任何不符時，程式會中止且不寫出檔案。題庫改版時，也要更新 `src/lib/data/banks.ts` 的 `BANK_SIZES`、`BANK_EDITION` 與 `BANK_REVISIONS`；設定頁會顯示這些資訊，不一致時單元測試會失敗。
 
 ## 來源
 

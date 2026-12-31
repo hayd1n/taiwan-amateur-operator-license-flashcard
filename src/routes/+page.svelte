@@ -46,7 +46,7 @@
 </script>
 
 <svelte:head>
-	<title>業餘無線電練習</title>
+	<title>臺灣業餘無線電閃卡</title>
 	<meta name="description" content="臺灣業餘無線電人員資格測試題庫練習，可離線使用。" />
 </svelte:head>
 
@@ -66,7 +66,7 @@
 	</div>
 
 	<div class="mt-10 mb-10 rise">
-		<h1 class="text-3xl font-semibold tracking-tight">業餘無線電練習</h1>
+		<h1 class="text-3xl font-semibold tracking-tight">臺灣業餘無線電閃卡</h1>
 		<p class="mt-2 text-muted-foreground">選擇要準備的等級</p>
 	</div>
 

@@ -13,7 +13,7 @@ for (const path of ['/nope', '/9', '/3/nope'])
 		const response = await page.goto(path);
 		expect(response?.status()).toBe(404);
 		await expect(page.getByRole('heading', { name: '找不到這個頁面' })).toBeVisible();
-		await expect(page).toHaveTitle('找不到這個頁面｜業餘無線電練習');
+		await expect(page).toHaveTitle('找不到這個頁面｜臺灣業餘無線電閃卡');
 		await page.getByRole('link', { name: '回到首頁' }).click();
 		await expect(page).toHaveURL('/');
 		await expect(page.getByRole('link', { name: /三等/ })).toBeVisible();
@@ -38,4 +38,19 @@ test('快取規則只涵蓋檔名含雜湊的檔案', async ({ page }) => {
 	const assets = scripts.filter((path) => path !== '/sw.js' && !path.startsWith('/workbox-'));
 	expect(assets.length).toBeGreaterThan(0);
 	for (const path of assets) expect(path).toMatch(/^\/_app\/immutable\/.+/);
+});
+
+test('設定頁顯示題庫版本、專案網址與作者', async ({ page }) => {
+	await page.goto('/settings');
+	await expect(page.getByText('民國 115 年 8 月四版')).toBeVisible();
+	await expect(page.getByRole('listitem').filter({ hasText: '三等' })).toContainText(
+		/570 題\s*115 年 9 月 3 日修正/
+	);
+	const repo = 'https://github.com/hayd1n/taiwan-amateur-operator-license-flashcard';
+	await expect(page.getByRole('link', { name: repo.slice(8) })).toHaveAttribute('href', repo);
+	await expect(page.getByText(/Made with ♥\uFE0E? by Hayden/)).toBeVisible();
+	await expect(page.getByRole('link', { name: 'Hayden', exact: true })).toHaveAttribute(
+		'href',
+		'https://github.com/hayd1n'
+	);
 });

@@ -2,11 +2,11 @@
 	import { resolve } from '$app/paths';
 	import PageHeader from '#lib/components/PageHeader.svelte';
 	import ThemePicker from '#lib/components/ThemePicker.svelte';
-	import { BANK_SIZES } from '#lib/data/banks.js';
+	import { BANK_EDITION, BANK_REVISIONS, BANK_SIZES } from '#lib/data/banks.js';
 	import { LEVELS, LEVEL_NAMES } from '#lib/domain/rules.js';
 </script>
 
-<svelte:head><title>設定｜業餘無線電練習</title></svelte:head>
+<svelte:head><title>設定｜臺灣業餘無線電閃卡</title></svelte:head>
 
 <PageHeader back={resolve('/')} backLabel="回首頁" />
 
@@ -21,10 +21,19 @@
 	<section class="mt-10 rise" style:--i={2}>
 		<h2 class="mb-3 font-medium">題庫</h2>
 		<p class="text-sm leading-relaxed text-muted-foreground">
-			國家通訊傳播委員會公布之業餘無線電人員資格測試題庫，民國 115 年 8 月四版。{LEVELS.map(
-				(level) => `${LEVEL_NAMES[level]} ${BANK_SIZES[level]} 題`
-			).join('、')}。
+			國家通訊傳播委員會公布之業餘無線電人員資格測試題庫，{BANK_EDITION}。
 		</p>
+		<ul class="mt-3 divide-y rounded-2xl border bg-card px-4 text-sm">
+			{#each LEVELS as level (level)}
+				<li class="flex items-center gap-4 py-3">
+					<span class="font-medium">{LEVEL_NAMES[level]}</span>
+					<span class="text-muted-foreground tabular-nums">{BANK_SIZES[level]} 題</span>
+					<span class="ml-auto text-muted-foreground tabular-nums">
+						{BANK_REVISIONS[level]}修正
+					</span>
+				</li>
+			{/each}
+		</ul>
 	</section>
 
 	<section class="mt-10 rise" style:--i={3}>
@@ -45,5 +54,21 @@
 				Misawai
 			</a>。
 		</p>
+		<div class="mt-8 text-center text-sm">
+			<p class="font-medium">臺灣業餘無線電閃卡</p>
+			<a
+				class="mt-1 inline-block text-xs wrap-anywhere text-muted-foreground underline underline-offset-4"
+				href="https://github.com/hayd1n/taiwan-amateur-operator-license-flashcard"
+				target="_blank"
+			>
+				hayd1n/taiwan-amateur-operator-license-flashcard
+			</a>
+			<p class="mt-4 text-muted-foreground">
+				Made with <span class="text-destructive">♥&#xFE0E;</span> by
+				<a class="underline underline-offset-4" href="https://github.com/hayd1n" target="_blank">
+					Hayden
+				</a>
+			</p>
+		</div>
 	</section>
 </main>

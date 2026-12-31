@@ -113,7 +113,7 @@
 
 <svelte:window {onkeydown} />
 <svelte:head>
-	<title>{LEVEL_NAMES[level]}{PAPER_MODE_NAMES[mode]}｜業餘無線電練習</title>
+	<title>{LEVEL_NAMES[level]}{PAPER_MODE_NAMES[mode]}｜臺灣業餘無線電閃卡</title>
 </svelte:head>
 
 <PageHeader

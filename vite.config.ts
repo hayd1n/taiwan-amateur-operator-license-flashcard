@@ -24,8 +24,8 @@ export default defineConfig({
 			{
 				registerType: 'prompt',
 				manifest: {
-					name: '業餘無線電練習',
-					short_name: '無線電練習',
+					name: '臺灣業餘無線電閃卡',
+					short_name: '無線電閃卡',
 					description: '臺灣業餘無線電人員資格測試題庫練習，可離線使用。',
 					lang: 'zh-Hant-TW',
 					display: 'standalone',
