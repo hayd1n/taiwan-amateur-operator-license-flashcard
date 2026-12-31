@@ -19,7 +19,8 @@
 		"test": "pnpm run test:unit --run && pnpm run test:e2e",
 		"test:e2e": "playwright test",
 		"lint": "prettier --check . && eslint .",
-		"format": "prettier --write ."
+		"format": "prettier --write .",
+		"media": "node e2e/readme-media.ts"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.14.1",
