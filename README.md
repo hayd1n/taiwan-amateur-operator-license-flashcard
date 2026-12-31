@@ -53,4 +53,9 @@ python scripts/import-bank/import_bank.py 一等.pdf 二等.pdf 三等.pdf
 
 ## 來源
 
-試題出自國家通訊傳播委員會公布的題庫（民國 115 年 8 月四版），依著作權法第 9 條不得為著作權標的。題庫整理參考 [billxu0521/radio_test](https://github.com/billxu0521/radio_test) 與 [Misawai/TW-HAM-radio-test-questions](https://github.com/Misawai/TW-HAM-radio-test-questions)。
+試題出自國家通訊傳播委員會公布的題庫（民國 115 年 8 月四版）。題庫整理參考 [billxu0521/radio_test](https://github.com/billxu0521/radio_test) 與 [Misawai/TW-HAM-radio-test-questions](https://github.com/Misawai/TW-HAM-radio-test-questions)。
+
+## 授權
+
+- **程式碼**：[MIT License](LICENSE)。
+- **題庫**（試題、選項、答案與附圖）：不在 MIT License 的授權範圍內。依著作權法第 9 條第 1 項第 5 款，依法令舉行之考試試題不得為著作權之標的；實際以現行法規為準，詳見 [NOTICE.md](NOTICE.md)。
