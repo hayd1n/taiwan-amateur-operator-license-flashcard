@@ -45,7 +45,7 @@
 - 圖 E9-2 在一等 PDF 中出現兩次且內容相同，只保留一份。
 - 來源 PDF 不放進版本控制，只記錄檔名、版本與 SHA-256；版本控制中存放產生後的 JSON 與題目圖片。
 
-授權：repo 程式碼為 CC0；試題依著作權法第 9 條第 1 項第 5 款不得為著作權標的。「關於」頁會註明 NCC、`billxu0521/radio_test` 與 `Misawai/TW-HAM-radio-test-questions`。
+授權：本專案程式碼採 MIT License，題庫另見 `NOTICE.md`；參考的 `billxu0521/radio_test` 為 CC0；試題依著作權法第 9 條第 1 項第 5 款不得為著作權標的。「關於」頁會註明 NCC、`billxu0521/radio_test` 與 `Misawai/TW-HAM-radio-test-questions`。
 
 ## 3. 考試規則
 

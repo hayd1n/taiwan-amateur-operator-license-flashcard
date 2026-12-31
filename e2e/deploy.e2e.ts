@@ -47,7 +47,7 @@ test('設定頁顯示題庫版本、專案網址與作者', async ({ page }) => 
 		/570 題\s*115 年 9 月 3 日修正/
 	);
 	const repo = 'https://github.com/hayd1n/taiwan-amateur-operator-license-flashcard';
-	await expect(page.getByRole('link', { name: repo.slice(8) })).toHaveAttribute('href', repo);
+	await expect(page.getByRole('link', { name: repo.slice(19) })).toHaveAttribute('href', repo);
 	await expect(page.getByText(/Made with ♥\uFE0E? by Hayden/)).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Hayden', exact: true })).toHaveAttribute(
 		'href',
