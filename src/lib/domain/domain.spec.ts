@@ -10,7 +10,7 @@ import {
 	migrateFreeSession,
 	nextUnanswered
 } from './free-session';
-import { sortForReview, updateMistake, type Mistake } from './mistakes';
+import { migrateMistakes, sortForReview, updateMistake, type Mistake } from './mistakes';
 import { drawPaper, scoreAnswers } from './paper';
 import {
 	createPaper,
@@ -178,4 +178,17 @@ describe('試卷', () => {
 		for (const q of [law, systems[0], systems[1]]) paper.answers[q.id] = (q.answer + 1) % 4;
 		expect(weakestSection(scorePaper(paper))).toBe('system');
 	});
+});
+
+it('題庫改版時，錯題跟著內容相同的題目，其餘移除', () => {
+	const [same, renumbered, changed, target] = banks[3].questions;
+	const record = (q: { id: string; hash: string }) => updateMistake(undefined, q, 3, false, 1)!;
+	const mistakes = [same, renumbered, changed].map(record);
+	expect(migrateMistakes(mistakes, banks[3].questions)).toBe(mistakes);
+
+	const next = [same, { ...renumbered, id: target.id }, { ...changed, hash: 'new' }];
+	expect(migrateMistakes(mistakes, next).map((m) => [m.questionId, m.hash])).toEqual([
+		[same.id, same.hash],
+		[target.id, renumbered.hash]
+	]);
 });

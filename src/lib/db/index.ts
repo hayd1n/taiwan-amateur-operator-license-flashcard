@@ -1,5 +1,5 @@
 import Dexie, { type Table } from 'dexie';
-import { updateMistake, type Mistake } from '#lib/domain/mistakes.js';
+import { migrateMistakes, updateMistake, type Mistake } from '#lib/domain/mistakes.js';
 import {
 	createFreeSession,
 	migrateFreeSession,
@@ -202,5 +202,44 @@ export async function finishPaper(ref: PaperRef, database = db): Promise<PaperSe
 		const paper = await database.papers.get([ref.mode, ref.level]);
 		if (!paper || paper.id !== ref.id) return undefined;
 		return paper.finishedAt === undefined ? settle(database, paper, Date.now()) : paper;
+	});
+}
+
+/** 該等級的所有錯題紀錄，包含已移出待複習的；題庫改版時自動轉換並存回。 */
+export async function loadMistakes(bank: QuestionBank, database = db): Promise<Mistake[]> {
+	return database.transaction('rw', database.mistakes, async () => {
+		const saved = await database.mistakes
+			.where('[level+mastered]')
+			.anyOf([bank.level, 0], [bank.level, 1])
+			.toArray();
+		const migrated = migrateMistakes(saved, bank.questions);
+		if (migrated !== saved) {
+			await database.mistakes.bulkDelete(saved.map((m) => m.questionId));
+			await database.mistakes.bulkPut(migrated);
+		}
+		return migrated;
+	});
+}
+
+/** 記錄複習時的作答；答錯過的題目連續答對達標後移出待複習。 */
+export async function recordReviewAnswer(
+	level: Level,
+	question: Question,
+	choice: OptionIndex,
+	database = db
+): Promise<void> {
+	await database.transaction('rw', database.mistakes, () =>
+		trackMistake(database, level, question, choice, Date.now())
+	);
+}
+
+export async function removeMistake(questionId: string, database = db): Promise<void> {
+	await database.mistakes.delete(questionId);
+}
+
+/** 復原剛移除的紀錄；期間若又答錯而產生新紀錄，保留新的。 */
+export async function restoreMistake(mistake: Mistake, database = db): Promise<void> {
+	await database.transaction('rw', database.mistakes, async () => {
+		if (!(await database.mistakes.get(mistake.questionId))) await database.mistakes.put(mistake);
 	});
 }

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import ChevronRight from '@lucide/svelte/icons/chevron-right';
+	import { resolve } from '$app/paths';
 	import { ranOutOfTime, weakestSection, type PaperSession } from '#lib/domain/paper-session.js';
 	import type { Score } from '#lib/domain/paper.js';
 	import { EXAM_RULES, SECTION_NAMES, isPassing } from '#lib/domain/rules.js';
@@ -71,7 +72,18 @@
 
 	{#if missed.length > 0}
 		<section class="mt-10 rise" style:--i={3}>
-			<h2 class="mb-3 font-medium">需要檢討的題目</h2>
+			<div class="mb-3 flex min-h-11 items-center justify-between">
+				<h2 class="font-medium">需要檢討的題目</h2>
+				{#if score.wrong > 0}
+					<Button
+						variant="ghost"
+						href={resolve('/[level]/review', { level: String(paper.level) })}
+						class="-mr-3 h-11 px-3 text-primary"
+					>
+						複習錯題
+					</Button>
+				{/if}
+			</div>
 			<ul class="divide-y overflow-hidden rounded-2xl border bg-card">
 				{#each missed as index (index)}
 					{const question = $derived(paper.questions[index])}

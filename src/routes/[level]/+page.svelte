@@ -10,13 +10,14 @@
 	import { Button } from '#lib/components/ui/button/index.js';
 	import { BANK_SIZES, loadBank } from '#lib/data/banks.js';
 	import {
-		countMistakes,
+		loadMistakes,
 		loadPapers,
 		resumeFreeSession,
 		startFreeSession,
 		startPaper
 	} from '#lib/db/index.js';
 	import { freeProgress, type FreeProgress } from '#lib/domain/free-session.js';
+	import { MASTERY_STREAK } from '#lib/domain/mistakes.js';
 	import {
 		answeredCount,
 		scorePaper,
@@ -39,6 +40,8 @@
 	let progress = $state.raw<FreeProgress | null>(null);
 	let papers = $state.raw<PaperSession[]>([]);
 	let mistakes = $state(0);
+	const listUrl = $derived(resolve('/[level]/mistakes', { level: String(level) }));
+	const reviewUrl = $derived(resolve('/[level]/review', { level: String(level) }));
 	const started = $derived(!!progress && progress.answered > 0);
 	const practice = $derived(papers.find((p) => p.mode === 'practice'));
 	const exam = $derived(papers.find((p) => p.mode === 'exam'));
@@ -54,7 +57,7 @@
 	async function loadStatus() {
 		// 先結算逾時的模擬考，錯題數才正確。
 		papers = (await loadPapers()).filter((p) => p.level === level);
-		mistakes = await countMistakes(level);
+		mistakes = (await loadMistakes(await loadBank(level))).filter((m) => !m.mastered).length;
 	}
 
 	onMount(async () => {
@@ -207,14 +210,31 @@
 				</Button>
 			{/snippet}
 		</ModeCard>
-	</div>
 
-	{#if mistakes > 0}
-		<p class="mt-4 rise px-1 text-sm text-muted-foreground" style:--i={4}>
-			錯題本已收錄 {mistakes} 題
-		</p>
-	{/if}
+		<ModeCard
+			title="錯題複習"
+			description="加強答錯過的題目，連續答對 {MASTERY_STREAK} 次就移出。"
+			order={4}
+			{ready}
+			actions={mistakes > 0 ? reviewActions : undefined}
+		>
+			<p
+				class={['mt-3 text-sm tabular-nums transition-opacity duration-200', !ready && 'opacity-0']}
+			>
+				{mistakes > 0 ? `待複習 ${mistakes} 題` : '目前沒有待複習的錯題'}
+			</p>
+		</ModeCard>
+	</div>
 </main>
+
+{#snippet reviewActions()}
+	<Button href={reviewUrl} variant="secondary" class="h-12 flex-1 press rounded-xl text-base">
+		開始複習
+	</Button>
+	<Button href={listUrl} variant="secondary" class="h-12 press rounded-xl px-5 text-base">
+		錯題列表
+	</Button>
+{/snippet}
 
 <AlertDialog.Root bind:open={confirming}>
 	<AlertDialog.Content>

@@ -6,8 +6,12 @@ import {
 	TrainerDatabase,
 	countMistakes,
 	finishPaper,
+	loadMistakes,
 	recordFreeAnswer,
 	recordPaperAnswer,
+	recordReviewAnswer,
+	removeMistake,
+	restoreMistake,
 	resumeFreeSession,
 	resumePaper,
 	saveFreeCursor,
@@ -109,5 +113,32 @@ it('模擬：離開期間逾時，下次開啟以期限結算', async () => {
 	const settled = await resumePaper('exam', 3, database);
 	expect(settled?.finishedAt).toBe(paper.endsAt);
 	expect(settled?.answers).toEqual({ [first.id]: wrongOf(first.answer) });
+	expect(await countMistakes(3, database)).toBe(1);
+});
+
+it('複習：連續答對兩次移出但保留紀錄，再錯則重新加入', async () => {
+	const question = bank.questions[0];
+	const answer = (choice: OptionIndex) => recordReviewAnswer(3, question, choice, database);
+	await answer(wrongOf(question.answer));
+	await answer(question.answer);
+	expect(await countMistakes(3, database)).toBe(1);
+	await answer(question.answer);
+	expect(await countMistakes(3, database)).toBe(0);
+	expect(await loadMistakes(bank, database)).toMatchObject([{ mastered: 1, wrongCount: 1 }]);
+	await answer(wrongOf(question.answer));
+	expect(await loadMistakes(bank, database)).toMatchObject([{ mastered: 0, wrongCount: 2 }]);
+});
+
+it('移除與復原錯題；題庫改版會寫回資料庫', async () => {
+	const [a, b] = bank.questions;
+	for (const q of [a, b]) await recordReviewAnswer(3, q, wrongOf(q.answer), database);
+	const saved = (await database.mistakes.get(a.id))!;
+	await removeMistake(a.id, database);
+	expect(await countMistakes(3, database)).toBe(1);
+	await restoreMistake(saved, database);
+	expect(await database.mistakes.get(a.id)).toEqual(saved);
+
+	const next = { ...bank, questions: bank.questions.filter((q) => q.id !== a.id) };
+	expect((await loadMistakes(next, database)).map((m) => m.questionId)).toEqual([b.id]);
 	expect(await countMistakes(3, database)).toBe(1);
 });

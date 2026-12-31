@@ -92,7 +92,7 @@ test('練習：立即公布正解、恢復進度、答題卡跳題、提早結�
 
 	await page.goto('/3');
 	await expect(page.getByText('上次 1 / 35，未及格')).toBeVisible();
-	await expect(page.getByText('錯題本已收錄 1 題')).toBeVisible();
+	await expect(page.getByText('待複習 1 題')).toBeVisible();
 	await page.getByRole('button', { name: '換一份' }).click();
 	await page.getByRole('button', { name: '換新題目' }).click();
 	await expect(page.getByText('1 / 35')).toBeVisible();
@@ -154,7 +154,7 @@ test('模擬：及格邊界、錯題收錄，回看時返回鍵回到結果', as
 
 	await page.goto('/3');
 	await expect(page.getByText('上次 25 / 35，及格')).toBeVisible();
-	await expect(page.getByText('錯題本已收錄 10 題')).toBeVisible();
+	await expect(page.getByText('待複習 10 題')).toBeVisible();
 });
 
 test('模擬：差一題不及格', async ({ page }) => {
@@ -195,7 +195,7 @@ test('模擬：離開期間逾時，回來時已結算', async ({ page }) => {
 	await stored(page, 'exam', { answers: answersOf(paper, 30), endsAt: past });
 	await page.goto('/3');
 	await expect(page.getByText('上次 30 / 35，及格')).toBeVisible();
-	await expect(page.getByText('錯題本已收錄 5 題')).toBeVisible();
+	await expect(page.getByText('待複習 5 題')).toBeVisible();
 	await page.getByRole('link', { name: '查看結果' }).click();
 	await expect(page.getByText('時間到，已自動交卷')).toBeVisible();
 });

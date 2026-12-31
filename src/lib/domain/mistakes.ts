@@ -1,7 +1,10 @@
-import type { Level } from './types';
+import type { Level, Question } from './types';
 
 /** 連續答對幾次即移出待複習。 */
 export const MASTERY_STREAK = 2;
+
+/** 每輪複習的題數上限，讓一輪能在短時間內完成。 */
+export const REVIEW_ROUND_SIZE = 20;
 
 export interface Mistake {
 	questionId: string;
@@ -53,4 +56,24 @@ export function sortForReview(mistakes: readonly Mistake[]): Mistake[] {
 				a.correctStreak - b.correctStreak ||
 				a.lastSeenAt - b.lastSeenAt
 		);
+}
+
+/**
+ * 題庫改版後，以雜湊找回內容相同的題目（即使題號改變），移除已變動或刪除的題目。
+ * 沒有需要調整的紀錄時，原樣回傳輸入。
+ */
+export function migrateMistakes(mistakes: Mistake[], questions: readonly Question[]): Mistake[] {
+	const byId = new Map(questions.map((q) => [q.id, q]));
+	const valid = mistakes.filter((m) => byId.get(m.questionId)?.hash === m.hash);
+	if (valid.length === mistakes.length) return mistakes;
+
+	const result = new Map(valid.map((m) => [m.questionId, m]));
+	const byHash = new Map(questions.map((q) => [q.hash, q.id]));
+	for (const mistake of mistakes) {
+		const id = byHash.get(mistake.hash);
+		if (id && !result.has(id) && !valid.includes(mistake)) {
+			result.set(id, { ...mistake, questionId: id });
+		}
+	}
+	return [...result.values()];
 }

@@ -65,7 +65,7 @@ test('答錯立即顯示正解；重新載入後題目、位置與答案不變',
 	await page.goto('/3');
 	await expect(page.getByText('2 / 570')).toBeVisible();
 	await expect(page.getByText('答對率 50%')).toBeVisible();
-	await expect(page.getByText('錯題本已收錄 1 題')).toBeVisible();
+	await expect(page.getByText('待複習 1 題')).toBeVisible();
 	await page.goto('/');
 	await expect(page.getByRole('link', { name: '繼續三等自由模式' })).toBeVisible();
 });
@@ -109,6 +109,10 @@ test('離線可重新載入並練習三個等級', async ({ page, context }) => 
 		await page.goto(`/${level}/exam`);
 		await page.getByRole('button', { name: '開始計時' }).click();
 		await expect(card(page)).toBeVisible();
+		for (const path of ['review', 'mistakes']) {
+			await page.goto(`/${level}/${path}`);
+			await expect(page.getByRole('heading', { name: '沒有待複習的錯題' })).toBeVisible();
+		}
 	}
 	const missing = await page.evaluate(async () => {
 		const names = 'E5-2 E6-2 E6-3 E6-5 E7-1 E7-2 E7-3 E7-4 E9-1 E9-2 E9-3 G7-1 T-1 T-2 T-3';
