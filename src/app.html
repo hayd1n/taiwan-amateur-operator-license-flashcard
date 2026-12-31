@@ -9,6 +9,14 @@
 		<link rel="icon" href="%sveltekit.assets%/icon.svg" type="image/svg+xml" />
 		<link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon-180x180.png" />
 		<link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
+		<script>
+			// 安裝事件可能早於程式載入，先保留給 InstallPrompt.svelte。
+			addEventListener('beforeinstallprompt', (event) => {
+				event.preventDefault();
+				window.installPromptEvent = event;
+				dispatchEvent(new Event('installpromptready'));
+			});
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
