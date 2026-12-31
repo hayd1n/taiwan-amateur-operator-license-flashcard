@@ -13,7 +13,7 @@ export default defineConfig({
 					runes: ({ filename }) =>
 						filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 				},
-				// Cloudflare Pages 以 404.html 回應不存在的網址；沒有這個檔案時會改回傳首頁與 200。
+				// Cloudflare Workers 以 404.html 回應不存在的網址，見 wrangler.jsonc。
 				adapter: adapter({ fallback: '404.html' }),
 				paths: {
 					base: (process.env.BASE_PATH ?? '') as '' | `/${string}`,

@@ -25,15 +25,17 @@ pnpm dev
 
 輸出為 `build/` 內的純靜態檔案。部署在子路徑時設定 `BASE_PATH`，例如 `BASE_PATH=/ham pnpm build`。
 
-### Cloudflare Pages
+### Cloudflare Workers
 
-| 設定             | 值           |
-| ---------------- | ------------ |
-| Build command    | `pnpm build` |
-| Output directory | `build`      |
-| `PNPM_VERSION`   | `12.30.1`    |
+以 Workers 靜態檔案部署，設定在 `wrangler.jsonc`。連接 GitHub 儲存庫後，使用以下命令：
 
-Node 版本由 `.node-version` 指定。pnpm 版本要在後台的環境變數設定，並與 `package.json` 一致。`static/_headers` 設定快取規則，不存在的網址由 `404.html` 回應。
+| 設定     | 值                     |
+| -------- | ---------------------- |
+| 組建命令 | `pnpm run build`       |
+| 部署命令 | `npx wrangler deploy`  |
+| 預覽指令 | `npx wrangler preview` |
+
+後台的專案名稱請與 `wrangler.jsonc` 的 `name` 一致。Node 版本由 `.node-version` 指定，pnpm 版本由 `package.json` 的 `packageManager` 指定。`static/_headers` 設定快取規則，不存在的網址由 `404.html` 回應。
 
 練習紀錄存在瀏覽器並綁定網域，公開前請先決定正式網址；更換網域後，使用者的紀錄不會跟著轉移。
 

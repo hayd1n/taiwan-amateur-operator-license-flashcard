@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
 
-/** 預覽伺服器會自行產生錯誤頁，因此模擬 Cloudflare Pages：不存在的網址回應 404.html。 */
+/** 預覽伺服器會自行產生錯誤頁，因此模擬 Cloudflare Workers：不存在的網址回應 404.html。 */
 for (const path of ['/nope', '/9', '/3/nope'])
 	test(`404.html 在 ${path} 顯示找不到頁面，並能回首頁`, async ({ page }) => {
 		const errors: Error[] = [];

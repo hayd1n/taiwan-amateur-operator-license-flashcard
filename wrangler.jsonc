@@ -1,0 +1,11 @@
+{
+	"$schema": "https://www.unpkg.com/wrangler/config-schema.json",
+	"name": "taiwan-amateur-operator-license-flashcard",
+	"compatibility_date": "2026-12-31",
+	// 純靜態網站，不需要 Worker 程式。
+	"assets": {
+		"directory": "./build",
+		// 不存在的網址以 404.html 回應，狀態碼為 404。
+		"not_found_handling": "404-page"
+	}
+}
