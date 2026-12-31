@@ -25,6 +25,18 @@ pnpm dev
 
 輸出為 `build/` 內的純靜態檔案。部署在子路徑時設定 `BASE_PATH`，例如 `BASE_PATH=/ham pnpm build`。
 
+### Cloudflare Pages
+
+| 設定             | 值           |
+| ---------------- | ------------ |
+| Build command    | `pnpm build` |
+| Output directory | `build`      |
+| `PNPM_VERSION`   | `12.30.1`    |
+
+Node 版本由 `.node-version` 指定。pnpm 版本要在後台的環境變數設定，並與 `package.json` 一致。`static/_headers` 設定快取規則，不存在的網址由 `404.html` 回應。
+
+練習紀錄存在瀏覽器並綁定網域，公開前請先決定正式網址；更換網域後，使用者的紀錄不會跟著轉移。
+
 ## 更新題庫
 
 題庫由 NCC 官方 PDF 產生，請勿手動修改 `src/lib/data/*.json`。需要 Python 與 PyMuPDF：

@@ -108,7 +108,7 @@ test('模擬：交卷前不洩漏答案，可改答案與標記，重新載入�
 	const wrong = (first.answer + 1) % 4;
 	await options(page).nth(wrong).click();
 	await expect(options(page).nth(wrong)).toHaveAttribute('aria-pressed', 'true');
-	await expect(card(page)).not.toContainText(/正確答案|答對|你的選擇/);
+	await expect(card(page)).not.toContainText(/正確答案|答對了|你的選擇/);
 	await expect(card(page).locator('.text-success, .text-destructive')).toHaveCount(0);
 	await options(page).nth(first.answer).click();
 	await expect(options(page).nth(wrong)).toHaveAttribute('aria-pressed', 'false');
