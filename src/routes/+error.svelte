@@ -8,7 +8,7 @@
 	const title = $derived(missing ? '找不到這個頁面' : '發生錯誤');
 </script>
 
-<svelte:head><title>{title}｜業餘無線電練習</title></svelte:head>
+<svelte:head><title>{title}｜臺灣業餘無線電閃卡</title></svelte:head>
 
 <main class="page rise py-24 text-center">
 	<Compass class="mx-auto size-12 text-primary" strokeWidth={1.5} aria-hidden="true" />

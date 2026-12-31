@@ -44,7 +44,7 @@
 </script>
 
 <svelte:window {onkeydown} />
-<svelte:head><title>{LEVEL_NAMES[data.level]}自由模式｜業餘無線電練習</title></svelte:head>
+<svelte:head><title>{LEVEL_NAMES[data.level]}自由模式｜臺灣業餘無線電閃卡</title></svelte:head>
 
 <PageHeader
 	back={resolve('/[level]', { level: String(data.level) })}

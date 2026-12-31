@@ -58,7 +58,7 @@
 </script>
 
 <svelte:window {onkeydown} />
-<svelte:head><title>{LEVEL_NAMES[data.level]}錯題複習｜業餘無線電練習</title></svelte:head>
+<svelte:head><title>{LEVEL_NAMES[data.level]}錯題複習｜臺灣業餘無線電閃卡</title></svelte:head>
 
 <PageHeader back={resolve('/[level]', params)} backLabel="回到{LEVEL_NAMES[data.level]}">
 	{#if active}

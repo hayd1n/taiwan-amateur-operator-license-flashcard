@@ -105,7 +105,7 @@
 	}
 </script>
 
-<svelte:head><title>{LEVEL_NAMES[level]}｜業餘無線電練習</title></svelte:head>
+<svelte:head><title>{LEVEL_NAMES[level]}｜臺灣業餘無線電閃卡</title></svelte:head>
 
 <PageHeader back={resolve('/')} backLabel="回首頁" />
 
