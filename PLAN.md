@@ -288,7 +288,7 @@ M1 先做，因為題庫 ID 與結構會影響後面所有階段。M3 完成後�
 
 ## 9. 待確認
 
-- **部署位置**：採用 Cloudflare Workers 靜態檔案，設定見 README。正式網址待定；紀錄綁定網域，公開前要先決定。
+- **部署位置**（已決定）：採用 Cloudflare Workers 靜態檔案，設定見 README。正式網址為 <https://radio-flashcard.hayden.tw>；紀錄綁定網域，之後避免更換。
 
 ## 參考來源
 
