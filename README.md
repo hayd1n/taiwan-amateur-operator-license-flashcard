@@ -1,0 +1,39 @@
+# 業餘無線電練習
+
+臺灣業餘無線電人員資格測試的練習 App（PWA），支援一、二、三等題庫，首次載入後可完全離線使用。
+
+- **自由模式**：全部題目隨機練習，選答後立即顯示正解。
+- **練習模式**：依考試配額抽題，不限時間，選答後立即顯示正解。
+- **模擬模式**：依考試配額抽題，限時 40 分鐘，交卷後才顯示結果。
+
+各模式都會自動恢復進度，並記錄錯題。錯題複習模式尚未完成，規格見 [PLAN.md](PLAN.md)。
+
+## 開發
+
+```bash
+pnpm install
+pnpm dev
+```
+
+| 指令                          | 用途                                       |
+| ----------------------------- | ------------------------------------------ |
+| `pnpm build` / `pnpm preview` | 產生並預覽正式版（離線功能只在正式版啟用） |
+| `pnpm check` / `pnpm lint`    | 型別檢查、程式碼風格                       |
+| `pnpm test:unit --run`        | 單元測試                                   |
+| `pnpm test:e2e`               | 瀏覽器測試，使用本機安裝的 Google Chrome   |
+
+輸出為 `build/` 內的純靜態檔案。部署在子路徑時設定 `BASE_PATH`，例如 `BASE_PATH=/ham pnpm build`。
+
+## 更新題庫
+
+題庫由 NCC 官方 PDF 產生，請勿手動修改 `src/lib/data/*.json`。需要 Python 與 PyMuPDF：
+
+```bash
+python scripts/import-bank/import_bank.py 一等.pdf 二等.pdf 三等.pdf
+```
+
+題數、選項或圖片有任何不符時，程式會中止且不寫出檔案。題數改變時，也要更新 `src/lib/data/banks.ts` 的 `BANK_SIZES`，並同步設定頁的版本文字。
+
+## 來源
+
+試題出自國家通訊傳播委員會公布的題庫（民國 115 年 8 月四版），依著作權法第 9 條不得為著作權標的。題庫整理參考 [billxu0521/radio_test](https://github.com/billxu0521/radio_test) 與 [Misawai/TW-HAM-radio-test-questions](https://github.com/Misawai/TW-HAM-radio-test-questions)。
