@@ -216,6 +216,38 @@ test('左右滑動換題，不會誤觸選項', async ({ page, isMobile }) => {
 	);
 });
 
+test('手機上不能雙指放大，但仍可捲動', async ({ page, isMobile }) => {
+	test.skip(!isMobile, '僅限觸控');
+	await page.setViewportSize({ width: 390, height: 500 });
+	const cdp = await page.context().newCDPSession(page);
+	const pinch = () =>
+		cdp.send('Input.synthesizePinchGesture', {
+			x: 195,
+			y: 250,
+			scaleFactor: 2,
+			gestureSourceType: 'touch'
+		});
+	const scale = () => page.evaluate(() => window.visualViewport!.scale);
+	for (const path of ['/', '/3/free', '/settings']) {
+		await page.goto(path);
+		await expect(page.locator('main, article').first()).toBeVisible();
+		await pinch();
+		expect(await scale(), path).toBe(1);
+	}
+	await cdp.send('Input.synthesizeScrollGesture', {
+		x: 195,
+		y: 400,
+		yDistance: -200,
+		gestureSourceType: 'touch'
+	});
+	await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(100);
+
+	// 確認測試手勢本身有效：解除限制後就能放大。
+	await page.addStyleTag({ content: 'html { touch-action: auto !important; }' });
+	await pinch();
+	expect(await scale()).toBeGreaterThan(1);
+});
+
 test('可放大題目圖片，放大時按數字鍵不會作答；減少動態效果仍可換題', async ({ page }) => {
 	await page.emulateMedia({ reducedMotion: 'reduce' });
 	await start(page);
