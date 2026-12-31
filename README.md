@@ -68,9 +68,9 @@ pnpm dev
 | 部署命令 | `npx wrangler deploy`  |
 | 預覽指令 | `npx wrangler preview` |
 
-後台的專案名稱請與 `wrangler.jsonc` 的 `name` 一致。Node 版本由 `.node-version` 指定，pnpm 版本由 `package.json` 的 `packageManager` 指定。`static/_headers` 設定快取規則，不存在的網址由 `404.html` 回應。
+後台的專案名稱請與 `wrangler.jsonc` 的 `name` 一致。
 
-正式網址是 <https://radio-flashcard.hayden.tw>。練習紀錄存在瀏覽器並綁定網域，更換網址後不會跟著轉移，請避免變更。
+練習紀錄存在瀏覽器並綁定網域，更換網址後不會跟著轉移，請避免變更。
 
 ## 更新題庫
 
