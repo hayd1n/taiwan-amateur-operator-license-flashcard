@@ -7,5 +7,7 @@
 		"directory": "./build",
 		// 不存在的網址以 404.html 回應，狀態碼為 404。
 		"not_found_handling": "404-page"
-	}
+	},
+	// `wrangler preview` 需要這個區塊才能執行，內容可以留空。
+	"previews": {}
 }
